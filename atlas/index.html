@@ -684,14 +684,25 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .topographic .leaflet-roadways-pane path{stroke:#ae5124;stroke-width:1.8}
 .topographic .leaflet-roadways-pane path[stroke="#fff389"]{stroke:#ec3600;stroke-width:4}
 @media(max-width:760px){#keyDEM{width:145px;font-size:10px;padding:6px;bottom:89px}#baseSwitch{font-size:13px}}
-.lionDot{position:absolute;inset:1px;background:#a21523;border:2px solid #fff6da;border-radius:50%;box-shadow:0 0 2px #361213}.lionDot.diamond{border-radius:0;transform:rotate(45deg)}.lionDot.uncertain{background:#fff7dd;border-color:#a21523}.lionText{position:absolute;font:bold 13px/20px sans-serif;white-space:nowrap;text-align:center;color:#ffdeb2;text-shadow:0 0 3px #460710,0 0 4px #460710;-webkit-text-stroke:3px #65101b;paint-order:stroke fill}.topographic .lionText{color:#971226;-webkit-text-stroke:3px #fff7dc;text-shadow:0 0 3px #fff7dc}</style>
+.lionDot{position:absolute;inset:1px;background:#a21523;border:2px solid #fff6da;border-radius:50%;box-shadow:0 0 2px #361213}.lionDot.diamond{border-radius:0;transform:rotate(45deg)}.lionDot.uncertain{background:#fff7dd;border-color:#a21523}.lionText{position:absolute;font:bold 13px/20px sans-serif;white-space:nowrap;text-align:center;color:#ffdeb2;text-shadow:0 0 3px #460710,0 0 4px #460710;-webkit-text-stroke:3px #65101b;paint-order:stroke fill}.topographic .lionText{color:#971226;-webkit-text-stroke:3px #fff7dc;text-shadow:0 0 3px #fff7dc}#locateMe{position:absolute;top:156px;right:9px;z-index:708;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#0862c1;background:#fffffa;box-shadow:0 2px 10px #132f2955;padding:0;border:1px solid #fff;touch-action:manipulation}
+#locateMe.ready{background:#095bb7;color:white}
+#locateMe[aria-busy=true] svg{animation:gpsPulse 1s infinite alternate}
+@keyframes gpsPulse{to{opacity:.32}}
+#gpsBox:not([hidden]){position:absolute;z-index:709;top:68px;left:14px;display:flex;align-items:center;gap:3px;width:max-content;max-width:min(320px,calc(100% - 82px));border-radius:10px;box-shadow:0 2px 14px #162e2940;padding:9px 3px 9px 13px;background:#fffef7;color:#153c35;font-size:13px;line-height:1.55}
+#gpsText{white-space:pre-line;font-variant-numeric:tabular-nums}
+#gpsClose{background:none;color:#35565a;border:none;font-size:22px;padding:0;min-width:36px;height:38px}
+.myFix{background:#0975ed;border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #0055b7,0 2px 6px #00387999}
+@media(max-height:530px){#locateMe{left:14px;top:62px;right:auto}#gpsBox:not([hidden]){left:65px;top:59px;max-width:calc(100% - 132px)}}
+</style>
 <header><svg width="35" height="40" viewBox="0 0 36 40" fill="none" stroke="#e9cd88" stroke-width="1.5"><circle cx="18" cy="20" r="16"/><path d="M12 30l4-13 9-8-4 14zM16 17l5 6M18 0v7M18 33v7"/></svg><div><h1>大马赛马拉地区·交互地图</h1></div><button id="menu">图层与标记</button><div class="publisher">发布：星巴，马赛马拉自然历史中心<span>（Mara Natural History Center）</span></div></header>
 <main><div id="veil"></div><aside>
 <h3>地图图层</h3><div id="layers"></div>
 <div class="line row"><h3>地名与标记</h3><small id="count" style="margin-left:auto"></small></div>
 <div class="row"><input id="q" type="text" placeholder="地名、道路或编号" aria-label="搜索"><select id="kind" aria-label="标记类别"></select></div>
 <div id="list"></div><small>彩色点和书签按原截图估算位置，含义待核实。橙色线为主要道路。白圈标出汇流点。</small><button id="export">导出筛选结果</button>
-</aside><section><div id="map"></div><button id="home">⌖　全图</button><button id="reach">荣嘉河与杰姆河</button><button id="visit">自然历史中心</button><div id="north">北<b>▲</b></div><button id="baseSwitch" aria-pressed="false"><svg width="22" height="21" viewBox="0 0 26 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 9L13 2 25 9 13 16Z M1 13L13 20 25 13 M1 17L13 24 25 17"/></svg><span>等高线地图</span></button><div id="keyDEM" hidden><div>海拔（米）<b>等高距 <span id="interval">100</span> 米</b></div><i></i><div><span>1300</span><span>2000</span><span>2700</span></div><details><summary>高程来源与说明</summary>哥白尼全球数字高程模型，分辨率约 30 米。等高线经平滑处理，供地形判读参考。<br>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</details></div></section></main><footer><strong>关注“星巴野保探险家”</strong><span>小红书、微信公众号、微信视频号、微博、抖音、B站</span></footer>
+</aside><section><div id="map"></div><button id="locateMe" type="button" aria-label="定位到当前位置" title="定位到当前位置"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="8.6"/><path d="M13 1v3m0 18v3M1 13h3m18 0h3"/><circle cx="13" cy="13" r="4" fill="currentColor" stroke="none"/></svg></button>
+<div id="gpsBox" hidden><div id="gpsText" role="status" aria-live="polite"></div><button id="gpsClose" aria-label="关闭定位并清除位置" title="关闭定位并清除位置">×</button></div>
+<button id="home">⌖　全图</button><button id="reach">荣嘉河与杰姆河</button><button id="visit">自然历史中心</button><div id="north">北<b>▲</b></div><button id="baseSwitch" aria-pressed="false"><svg width="22" height="21" viewBox="0 0 26 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 9L13 2 25 9 13 16Z M1 13L13 20 25 13 M1 17L13 24 25 17"/></svg><span>等高线地图</span></button><div id="keyDEM" hidden><div>海拔（米）<b>等高距 <span id="interval">100</span> 米</b></div><i></i><div><span>1300</span><span>2000</span><span>2700</span></div><details><summary>高程来源与说明</summary>哥白尼全球数字高程模型，分辨率约 30 米。等高线经平滑处理，供地形判读参考。<br>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</details></div></section></main><footer><strong>关注“星巴野保探险家”</strong><span>小红书、微信公众号、微信视频号、微博、抖音、B站</span></footer>
 <script>/* BSD 2-Clause License
 
 Copyright (c) 2010-2023, Volodymyr Agafonkin
@@ -881,7 +892,7 @@ function landmarks(clusters){
  const occupied=[],z=map.getZoom(),size=map.getSize(),pos=(y,x)=>map.latLngToContainerPoint([y,x])
  function box(p,w,h){return [p.x-w/2,p.y-h/2,p.x+w/2,p.y+h/2]}
  function free(r){return r[0]>2&&r[2]<size.x-2&&r[1]>3&&r[3]<size.y-15&&!occupied.some(b=>r[2]>b[0]&&r[0]<b[2]&&r[1]<b[3]&&r[3]>b[1])}
- occupied.push([size.x-183,size.y-(document.body.classList.contains("topographic")?177:90),size.x,size.y],[0,size.y-92,130,size.y],[0,0,269,68],[size.x-60,0,size.x,152])
+ occupied.push([size.x-183,size.y-(document.body.classList.contains("topographic")?177:90),size.x,size.y],[0,size.y-92,130,size.y],[0,0,269,68],[size.x-60,0,size.x,205])
  clusters.forEach(c=>occupied.push(box(map.layerPointToContainerPoint(c.p),c.ids.length>1?34:22,34)))
  labels.eachLayer(l=>{let a=l.getLatLng();occupied.push(box(pos(a.lat,a.lng),l.getElement().firstChild.offsetWidth+4,24))})
  prideLabels(pos,box,free,occupied)
@@ -1046,4 +1057,50 @@ if(new URLSearchParams(location.search).get('river')==='lemuny'){
  map.setView(L.latLngBounds(lemunyPath).getCenter(),Math.min(13.6,map.getBoundsZoom(L.latLngBounds(lemunyPath),false,[45,160])),{animate:false})
  markers();drawRelief()
 }
+
+;(()=>{
+ const btn=$('locateMe'),panel=$('gpsBox'),status=$('gpsText'),layer=L.layerGroup().addTo(map)
+ const pane=map.createPane('userPosition')
+ pane.style.zIndex=640
+ pane.style.pointerEvents='none'
+ let seq=0,timer
+ function clear(){
+  seq++;clearTimeout(timer);layer.clearLayers();panel.hidden=true
+  btn.classList.remove('ready');btn.setAttribute('aria-busy','false')
+ }
+ function note(msg){status.textContent=msg;panel.hidden=false}
+ $('gpsClose').onclick=()=>{clear();btn.focus({preventScroll:true})}
+ btn.onclick=()=>{
+  if(btn.getAttribute('aria-busy')==='true'){clear();return}
+  clear()
+  if(!window.isSecureContext)return note('请通过安全连接打开在线地图后再定位。')
+  if(!navigator.geolocation)return note('当前浏览器不支持定位，请使用系统浏览器打开。')
+  map.closePopup()
+  const id=seq
+  btn.setAttribute('aria-busy','true')
+  note('正在获取当前位置…\n请允许浏览器访问位置。')
+  function finish(){
+   if(id!==seq)return false
+   seq++;clearTimeout(timer);btn.setAttribute('aria-busy','false');return true
+  }
+  function fail(e){
+   if(finish())note(e.code===1?'未获得定位权限。请在系统和浏览器设置中允许此网站访问位置，再点定位图标。':e.code===3?'定位超时，请到开阔处再试。':'暂时无法定位，请开启设备定位服务后重试。')
+  }
+  timer=setTimeout(()=>fail({code:3}),35000)
+  try{navigator.geolocation.getCurrentPosition(({coords:c})=>{
+   if(!finish())return
+   const a=[c.latitude,c.longitude],r=c.accuracy
+   if(!a.every(Number.isFinite))return note('无法读取位置，请重试。')
+   const coord=a.map(v=>v.toFixed(5)).join(', ')
+   if(!L.latLngBounds(bounds).contains(a))return note('当前位置超出大马赛马拉地图范围。\n'+coord)
+   const accurate=Number.isFinite(r)&&r>0
+   if(accurate)L.circle(a,{radius:r,color:'#0965cd',weight:1.5,opacity:.85,fillOpacity:.15,interactive:false}).addTo(layer)
+   L.marker(a,{pane:'userPosition',icon:L.divIcon({className:'myFix',iconSize:[20,20]}),interactive:false,keyboard:false}).addTo(layer)
+   const zoom=accurate?Math.min(16,map.getBoundsZoom(L.latLng(a[0],a[1]).toBounds(2*r),false,[80,120])):14
+   map.setView(a,Math.max(map.getZoom(),Math.min(15,zoom)),{animate:false})
+   btn.classList.add('ready')
+   note('当前位置'+(accurate?' · 精度约 '+Math.ceil(r)+' 米':'')+'\n'+coord+'\n'+new Date().toTimeString().slice(0,8)+' 获取，点图标刷新')
+  },fail,{enableHighAccuracy:true,maximumAge:0,timeout:18000})}catch(e){fail(e)}
+ }
+})()
 </script></html>
